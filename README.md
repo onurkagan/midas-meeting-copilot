@@ -82,6 +82,23 @@ curl -fsSL https://raw.githubusercontent.com/onurkagan/midas-meeting-copilot/mai
 
 The [installer](install.sh) sets up what's missing (Xcode command line tools, Python, [Claude Code](https://docs.claude.com/claude-code)) and asks you to sign in to Claude Code. It then downloads Midas into `~/midas-meeting-copilot`, builds it, downloads the Whisper model (~1.6 GB) and opens Midas.app from `/Applications`. Run the same command again to update; your settings and meeting logs are kept.
 
+**Uninstall:** the [uninstaller](uninstall.sh) lists what it found and asks before removing anything:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/onurkagan/midas-meeting-copilot/main/uninstall.sh | bash
+```
+
+It first copies your meeting logs, maps and `context.md` to a "Midas backup" folder on the Desktop. It then removes:
+
+- Midas.app and its folder in `~/Library/Application Support/Midas`
+- the `~/midas-meeting-copilot` source folder (kept if you changed anything in it)
+- Midas for Chrome's native messaging host
+- the app's preferences and caches
+- a user-wide `midas` MCP server in Claude Code
+- Midas's macOS permissions
+
+It keeps the Whisper model, since another install reuses it (`MIDAS_REMOVE_MODEL=1` removes it too). It also keeps Claude Code and Python. Remove Midas for Chrome yourself in `chrome://extensions`.
+
 **Manual setup:** with the Xcode command line tools and Claude Code installed. `./midas setup` uses Python 3.11 or later if you have it (Homebrew's too, even when it isn't on your `PATH`); otherwise it installs Python 3.12 with [uv](https://docs.astral.sh/uv/) into `~/.local`, nothing system-wide.
 
 ```bash
@@ -232,6 +249,9 @@ Not by default. Midas hears only the app that's in a call (its microphone is on)
 
 **Does it transcribe my own voice?**
 Yes, during calls. While the meeting app is in a call, Midas also listens to your microphone and marks your lines **You**; macOS's echo cancellation keeps the other side out of them. Mute it any time with ⌃⌥V or the microphone button, or turn it off with `microphone = false` in `config.toml`. The people on the other side aren't told apart: they're all **Others**.
+
+**How do I update or remove Midas?**
+Run the install command again to update; your settings and meeting logs are kept. To remove Midas, run `curl -fsSL https://raw.githubusercontent.com/onurkagan/midas-meeting-copilot/main/uninstall.sh | bash`. It copies your meeting logs to the Desktop first, then removes the app, its files, its preferences and its macOS permissions. See [Uninstall](#quick-start).
 
 **What do I need to run it?**
 An Apple Silicon Mac (M1 or later) with macOS 14.4 or later, and either Claude Code signed in to your Claude account or Ollama with a model you've pulled. It doesn't run on Intel Macs, Windows or Linux: it relies on MLX and on Core Audio process taps, added in macOS 14.4.

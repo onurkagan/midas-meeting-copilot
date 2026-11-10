@@ -22,7 +22,7 @@ Your microphone too, during the same calls: what you say is transcribed and mark
 
 For Midas.app these files are in `~/Library/Application Support/Midas` (⚙︎ → **Open folder**); in a terminal setup, in the Midas folder. Nothing said while you're off the record (⌃⌥P) is transcribed or kept; the transcript only marks where the gap was.
 
-Midas.app runs Claude Code without its session history, so the meeting isn't also kept in Claude Code's own history. Versions before November 2026 left those sessions in `~/.claude/projects/`, in a folder whose name ends in `Application-Support-Midas`; you can delete that folder. When you run `/midas` yourself in Claude Code, that session is kept like any other.
+Midas.app runs Claude Code without its session history, so the meeting isn't also kept in Claude Code's own history. Versions before November 2026 left those sessions in `~/.claude/projects/`, in a folder whose name ends in `Application-Support-Midas`; you can delete that folder, and [uninstall.sh](uninstall.sh) does. When you run `/midas` yourself in Claude Code, that session is kept like any other.
 
 ## Where text goes
 
