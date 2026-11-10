@@ -191,6 +191,14 @@
         },
         {
           "@type": "Question",
+          "name": "How do I update or remove Midas?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run the install command again to update; your settings and meeting logs are kept. To remove Midas, run curl -fsSL https://raw.githubusercontent.com/onurkagan/midas-meeting-copilot/main/uninstall.sh | bash in Terminal. It copies your meeting logs to the Desktop first, then removes the app, its files, its preferences and its macOS permissions."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "Is it legal to transcribe a meeting?",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -449,6 +457,7 @@
   }
   details[open] summary::after { transform: rotate(225deg); margin-top: -2px; }
   details p { margin: 0 0 22px; color: var(--muted); max-width: 740px; }
+  details code { font-size: 0.9em; overflow-wrap: anywhere; }
 
   /* Closing */
   .closing { text-align: center; }
@@ -683,7 +692,7 @@
           <div class="code-bar"><span>Paste into Terminal</span><button class="copy" type="button" data-copy="install-cmd">Copy</button></div>
 <pre id="install-cmd"><code>curl -fsSL https://raw.githubusercontent.com/onurkagan/midas-meeting-copilot/main/install.sh | bash</code></pre>
         </div>
-        <p class="code-links">Run it again to update. <a href="https://github.com/onurkagan/midas-meeting-copilot/blob/main/install.sh">Read the installer</a> · <a href="https://github.com/onurkagan/midas-meeting-copilot#quick-start">Manual setup</a></p>
+        <p class="code-links">Run it again to update. <a href="https://github.com/onurkagan/midas-meeting-copilot/blob/main/uninstall.sh">Uninstall</a> · <a href="https://github.com/onurkagan/midas-meeting-copilot/blob/main/install.sh">Read the installer</a> · <a href="https://github.com/onurkagan/midas-meeting-copilot#quick-start">Manual setup</a></p>
       </div>
     </div>
   </section>
@@ -726,6 +735,10 @@
         <details>
           <summary>Is Midas free?</summary>
           <p>Yes. Midas is open source under the MIT license. Answers use your own Claude account through Claude Code.</p>
+        </details>
+        <details>
+          <summary>How do I update or remove Midas?</summary>
+          <p>Run the install command again to update; your settings and meeting logs are kept. To remove Midas, run <code>curl -fsSL https://raw.githubusercontent.com/onurkagan/midas-meeting-copilot/main/uninstall.sh | bash</code> in Terminal. It copies your meeting logs to the Desktop first, then removes the app, its files, its preferences and its macOS permissions.</p>
         </details>
         <details>
           <summary>Is it legal to transcribe a meeting?</summary>
